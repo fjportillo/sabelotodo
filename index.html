@@ -2115,7 +2115,7 @@ const Reto = (() => {
   /* Retos especiales (monográficos): se configuran en retos_especiales.csv (fecha,tema,palabras,reparto).
      Ese día las 10 preguntas del reto salen de las que mencionan alguna de las palabras (en la pregunta o en la respuesta).
      La lista viene incluida al generar index.html y además se vuelve a leer del servidor al abrir la web. */
-  const ESP_EMBED = "fecha,tema,palabras,reparto\n";
+  const ESP_EMBED = "fecha,tema,palabras,reparto\n2026-12-31,Fin de Año 2026,alta:2026-12-26,1-7-2\n";
   const nrm = t => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   let ESPECIALES = {};
   function parseEspeciales(txt){
@@ -2129,6 +2129,7 @@ const Reto = (() => {
       const words = partes.filter(w => !/^(cat|alta):/i.test(w)).map(nrm).map(w => w.trim()).filter(Boolean);
       const [f, m, di] = (reparto || "1-2-7").split("-").map(n => Math.max(0, parseInt(n, 10) || 0));
       const es = q => { if (altas.length && !altas.includes(q.alta)) return false;
+        if (altas.length && !cats.length && !words.length) return true;      // solo "alta:" = todas las añadidas ese día
         if (cats.includes((q.cat || "").toLowerCase())) return true;
         const t = nrm((q.key || q.q) + " " + (q.cEs || q.c)); return words.some(w => t.includes(w)); };
       out[fecha] = {tema, want: {facil: f, media: m, dificil: di}, es};
